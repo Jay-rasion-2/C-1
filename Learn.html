@@ -82,24 +82,25 @@
     const lines = allCode.split('\n');
     let correct = true;
     for (let i = 0; i < lines.length; i++) {
+		const line = lines[i].trim();
         switch (i) {
             case 0:
-                if (lines[i] !== "#include <iostream>") correct = false;
+                if (line !== "#include <iostream>") correct = false;
                 break;
             case 1:
-                if (lines[i] !== "using namespace std;") correct = false;
+                if (line !== "using namespace std;") correct = false;
                 break;
             case 2:
-                if (lines[i] !== "int main() {") correct = false;
+                if (line !== "int main() {") correct = false;
                 break;
             case 3:
-                if (lines[i].trim() !== 'cout << "Hello world";') correct = false;
+                if (line !== 'cout << "Hello world";') correct = false;
                 break;
             case 4:
-                if (lines[i].trim() !== "return 0;") correct = false;
+                if (line !== "return 0;") correct = false;
                 break;
             case 5:
-                if (lines[i] !== "}") correct = false;
+                if (line correct = false;
                 break;
         }
     }
