@@ -118,13 +118,13 @@
 				window.location.assign("./learn4.html");
 			}
 			function DrawOutput() {
-				output.innerHTML = "<h4> Output: </h4> <p> Hello world!Welcome to C++ </p>";
+				output.innerHTML = "<h4> Output: </h4> <p> Hello worldWelcome to C++ </p>";
 				output.scrollIntoView({behavior: "smooth", block: "nearest"});
 			}
 			editor.addEventListener('keydown', function(e) {
 			    if (e.key === 'Tab') {
 			        e.preventDefault();
-			        document.execCommand('insertText', false, '    '); // inserts 4 spaces
+			        document.execCommand('insertText', false, '\t'); // inserts 4 spaces
 			    }
 			});
 		</script>
