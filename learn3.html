@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title> Learn C++ </title>
+		<style>
+			.codebox {
+			    width: 400px;
+    			height: 200px; /* Fixed height */
+			    overflow-y: auto; /* Enables vertical scrolling */
+    			overflow-x: hidden; /* Hides horizontal scrollbar if needed */
+			    padding: 2px;
+    			border: 1px solid #ccc;
+    			font-family: sans-serif;
+    			white-space: pre-wrap; /* Preserves line breaks and wraps text */
+				background-color: #151B26;
+				color: white; /* change text color */
+			}
+			#counter {
+				width: fit-content;
+				margin-left: auto;
+			}
+			.horizontalparent {
+				display: flex;
+				align-items: center;
+			}
+			#Output h4 {
+				margin: 0 0 4px 0;
+			}
+			#Output p {
+				margin: 0;
+			}
+		</style>
+	</head>
+	<body style = "background-color: #1b1e1e;" topmargin = "50" text = "white">
+		<div style = "top: 2px; position: fixed; left: 50%; transform: translateX(-50%); margin-top: -10px; background-color: #1b1e1e; z-index: 1000; width: 100vw;">
+			<h3 align = "center"> <font color = "#00F0FF"> Level 2! </font> </h3>
+			<hr size = "5" width = "100%" style = "position: fixed; margin-top: -10px;" color = "#8C92AC">
+		</div>
+		<div class = "horizontalparent">
+			<div style = "margin-right: auto; zoom: 1.25;">
+				<font size = "4">
+					<p align = "left"> Since we know what the cout method does now:<br>
+						<font color = "#00F0FF" size = "3"> <b>
+							Try printing "Hello world!" and "Welcome to C++" on two different lines of code <br>
+              Note: C++ uses semicolons to separate methods in code, so you must put a semicolon at the end of every line
+						</b> </font>
+					</p>
+				</font>
+			</div>
+			<div style = "margin-left: auto;">
+				<div id  = "counter">
+					Amount of lines: 1
+				</div>
+				<div class = "codebox" contenteditable = "true" id = "editor"></div>
+				<br>
+				<div class = "codebox" id = "Output"> <h4> Output: </h4> </div>
+			</div>
+		</div>
+		<div class = "horizontalparent">
+			<button type = "button" id = "button1" style = "margin-right: auto;"> Check code </button>
+			<h2 id = "error" style = "margin-left: auto;"></h2>
+			<button type = "button" id = "button2" style = "margin-left: auto;" onclick = "nextlevel()" hidden> <font sizze = "4"> Next Level </font> </button>
+		</div>
+		<script>
+			const editor = document.getElementById("editor");
+			const count = document.getElementById("counter");
+			const button1 = document.getElementById("button1");
+			const error = document.getElementById("error");
+			const button2 = document.getElementById("button2");
+			const output = document.getElementById("Output");
+			editor.addEventListener('input', function() {
+				const text = editor.innerText; /* Get text content */
+				const lineCount = text.split('\n').length; /* Get line count */
+				count.innerText = `Amount of lines: ${lineCount}` /* Display it */
+			} )
+			button1.addEventListener('click', function() {
+    const allCode = editor.innerText.trimEnd();
+    const lines = allCode.split('\n');
+    let correct = true;
+    for (let i = 0; i < lines.length; i++) {
+		const line = lines[i].trim();
+        switch (i) {
+            case 0:
+                if (line !== "#include <iostream>") correct = false;
+                break;
+            case 1:
+                if (line !== "using namespace std;") correct = false;
+                break;
+            case 2:
+                if (line !== "int main() {") correct = false;
+                break;
+            case 3:
+                if (line !== 'cout << "Hello world";') correct = false;
+                break;
+            case 4:
+                if (line !== 'cout << "Welcome to C++";') correct = false;
+                break;
+            case 5:
+                if (line !== "return 0;") correct = false;
+                break;
+          case 6:
+				if (line !== "}") correct = false;
+				break;
+        }
+    }
+
+    if (correct && lines.length === 6) {
+        error.style.color = "green";
+        error.textContent = "Good job! You did it right!";
+		button2.hidden = false;
+		DrawOutput();
+    } else {
+        error.style.color = "red";
+        error.textContent = "Something went wrong. Try revising your code";
+    }
+});
+			function nextlevel() {
+				window.location.assign("./learn4.html");
+			}
+			function DrawOutput() {
+				output.innerHTML = "<h4> Output: </h4> <p> Hello world!Welcome to C++ </p>";
+				output.scrollIntoView({behavior: "smooth", block: "nearest"});
+			}
+		</script>
+	</body>
+</html>
