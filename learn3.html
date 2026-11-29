@@ -121,6 +121,12 @@
 				output.innerHTML = "<h4> Output: </h4> <p> Hello world!Welcome to C++ </p>";
 				output.scrollIntoView({behavior: "smooth", block: "nearest"});
 			}
+			editor.addEventListener('keydown', function(e) {
+			    if (e.key === 'Tab') {
+			        e.preventDefault();
+			        document.execCommand('insertText', false, '    '); // inserts 4 spaces
+			    }
+			});
 		</script>
 	</body>
 </html>
