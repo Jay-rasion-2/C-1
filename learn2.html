@@ -118,7 +118,7 @@ int main() {
 			editor.addEventListener('keydown', function(e) {
     if (e.key === 'Tab') {
         e.preventDefault();
-        document.execCommand('insertText', false, '    '); // inserts 4 spaces
+        document.execCommand('insertText', false, '\t'); // inserts 4 spaces
     }
 });
 		</script>
