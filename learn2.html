@@ -116,34 +116,11 @@ int main() {
         error.textContent = "Something went wrong. Try revising your code";
     }
 });
-			function nextlevel() {
-				window.location.assign("./learn3.html");
-			}
-			function DrawOutput() {
-				output.innerHTML = "<h4> Output: </h4> <p> Welcome to C++ </p>";
-				output.scrollIntoView({behavior: "smooth", block: "nearest"});
-			}
 			editor.addEventListener('keydown', function(e) {
     if (e.key === 'Tab') {
-        e.preventDefault(); // Stop the browser from moving focus
-        
-        const sel = window.getSelection();
-        if (!sel.rangeCount) return;
-        
-        const range = sel.getRangeAt(0);
-        range.deleteContents();
-        
-        // Insert a tab character (or use '    ' for 4 spaces)
-        const tabNode = document.createTextNode('\t');
-        range.insertNode(tabNode);
-        
-        // Move cursor after the inserted tab
-        range.setStartAfter(tabNode);
-        range.setStartAfter(tabNode);
-        sel.removeAllRanges();
-        sel.addRange(range);
+        e.preventDefault();
+        document.execCommand('insertText', false, '    '); // inserts 4 spaces
     }
-});}
 });
 		</script>
 	</body>
